@@ -31,7 +31,7 @@ const allSlugs = modules.flatMap((m) => m.concepts.map((c) => c.id));
 const totalConcepts = allSlugs.length;
 ---
 
-<BaseLayout title={track.data.name} surface="paper" tag={`FDE / TRACK — ${track.data.name}`}>
+<BaseLayout title={track.data.name} surface="paper">
   <div class="wrap track-head">
     <a class="label back" href={`${base}/tracks/`}>← all tracks</a>
     <span class="kicker">LEARNING TRACK</span>

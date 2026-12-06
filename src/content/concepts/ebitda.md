@@ -2,7 +2,7 @@
 title: 'EBITDA'
 domain: 'fundamental-analysis'
 section: 'statements-architecture'
-summary: 'EBITDA EBITDA adds back noncash expenses—depreciation and amortization—to EBIT, measuring operating performance.'
+summary: 'EBITDA EBITDA adds back noncash expenses, depreciation and amortization, to EBIT, measuring operating performance.'
 formula: ''
 tags: ['fundamental-analysis', 'statements-architecture']
 reviewNeeded: true
@@ -10,7 +10,7 @@ reviewNeeded: true
 
 ## Definition
 
-**EBITDA** EBITDA adds back non-cash expenses—depreciation and amortization—to EBIT, measuring operating performance.
+**EBITDA** EBITDA adds back non-cash expenses, depreciation and amortization, to EBIT, measuring operating performance.
 
 ## Formula
 

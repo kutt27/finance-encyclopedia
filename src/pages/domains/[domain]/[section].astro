@@ -15,11 +15,7 @@ const current = domains.find((d) => d.id === Astro.params.domain)!;
 const section = current.sectionList.find((s) => s.id === Astro.params.section)!;
 ---
 
-<BaseLayout
-  title={`${section.title} — ${current.title}`}
-  surface="paper"
-  tag={`FDE / ${current.numeral} — ${section.title}`}
->
+<BaseLayout title={`${section.title} | ${current.title}`} surface="paper">
   <div class="wrap index-hero">
     <a class="label back" href={`${base}/domains/${current.id}/`}>← {current.title}</a>
     <h1 class="head">{section.title}</h1>

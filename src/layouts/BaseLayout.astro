@@ -4,18 +4,14 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
-  tag?: string;
   surface?: 'ink' | 'paper' | 'lime';
-  bodyClass?: string;
   progressSlug?: string;
 }
 
 const {
   title,
   description = 'A structured, persona-first encyclopedia for learning finance.',
-  tag,
   surface = 'ink',
-  bodyClass = '',
   progressSlug,
 } = Astro.props;
 
@@ -44,7 +40,7 @@ const year = new Date().getFullYear();
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   </head>
-  <body class={bodyClass}>
+  <body>
     <div class={`page ${surfaceClass}`}>
       <header class="site-head">
         <div class="wrap site-head__inner">
@@ -58,12 +54,6 @@ const year = new Date().getFullYear();
           </nav>
         </div>
       </header>
-
-      {tag && (
-        <div class="wrap pagetag-wrap">
-          <span class="pagetag">{tag}</span>
-        </div>
-      )}
 
       <main class="page-main">
         <slot />
@@ -122,9 +112,6 @@ const year = new Date().getFullYear();
     color: var(--fg);
     text-decoration: underline;
     text-decoration-color: var(--lime);
-  }
-  .pagetag-wrap {
-    padding-top: 2rem;
   }
   .page-main {
     flex: 1;

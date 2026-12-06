@@ -101,13 +101,6 @@ section,
   color: var(--muted-lime);
 }
 
-.pagetag {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-
 /* ---- rules, not cards ---- */
 .rule-list {
   border-top: 1px solid var(--rule);

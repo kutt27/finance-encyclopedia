@@ -14,7 +14,7 @@ reviewNeeded: false
 
 The standard equation is $FV = PV \times (1 + r)^n$, where *PV* is the **Present Value** or initial amount, *r* is the interest rate per period, and *n* is the number of compounding periods.
 
-Different compounding intervals—such as annual, monthly, or daily—affect the final result, with more frequent compounding generally producing a higher future value for the same nominal rate and time horizon.
+Different compounding intervals, such as annual, monthly, or daily, affect the final result, with more frequent compounding generally producing a higher future value for the same nominal rate and time horizon.
 
 ## Formula
 

@@ -22,9 +22,9 @@ export interface CalculatorDef {
 const money = (n: number) =>
   Number.isFinite(n)
     ? n.toLocaleString('en-US', { maximumFractionDigits: 2 })
-    : '—';
-const pct = (n: number) => (Number.isFinite(n) ? `${(n * 100).toFixed(2)}%` : '—');
-const num = (n: number, d = 4) => (Number.isFinite(n) ? n.toFixed(d) : '—');
+    : '-';
+const pct = (n: number) => (Number.isFinite(n) ? `${(n * 100).toFixed(2)}%` : '-');
+const num = (n: number, d = 4) => (Number.isFinite(n) ? n.toFixed(d) : '-');
 
 export const calculators: Record<string, CalculatorDef> = {
   npv: {

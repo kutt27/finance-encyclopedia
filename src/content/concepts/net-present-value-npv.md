@@ -15,9 +15,9 @@ reviewNeeded: false
 quiz:
   - q: 'A project costs $100,000 today and returns $25,000 a year for five years. At a 5% discount rate, should you accept it?'
     options:
-      - 'Accept — NPV is roughly +$8,237'
-      - 'Reject — NPV is roughly −$5,230'
-      - 'Accept — NPV is exactly zero'
+      - 'Accept: NPV is roughly +$8,237'
+      - 'Reject: NPV is roughly −$5,230'
+      - 'Accept: NPV is exactly zero'
       - 'Cannot be determined without the IRR'
     answer: 0
     why: 'Discounting five $25,000 payments at 5% gives about $108,237; subtracting the $100,000 outlay leaves a positive NPV of ~$8,237, so the project adds value.'
@@ -28,19 +28,19 @@ quiz:
       - 'The inflation rate alone'
       - 'The coupon rate on the firm’s debt'
     answer: 1
-    why: 'The discount rate is the hurdle return investors demand for the project’s risk — it is not the tax rate or a single macro input.'
+    why: 'The discount rate is the hurdle return investors demand for the project’s risk. It is not the tax rate or a single macro input.'
   - q: 'If two projects are mutually exclusive and both have positive NPV, which should you choose?'
     options:
       - 'The one with the higher IRR'
       - 'The one with the higher NPV'
       - 'The one with the shorter payback period'
-      - 'Either — NPV and IRR always agree'
+      - 'Either one, NPV and IRR always agree'
     answer: 1
     why: 'NPV measures value added in absolute dollars, so for mutually exclusive projects it is the correct selector. IRR can mislead when project scale differs or cash flows are unconventional.'
   - q: 'NPV equal to zero means:'
     options:
       - 'The project loses money'
-      - 'The project earns exactly its required return — it neither adds nor destroys value'
+      - 'The project earns exactly its required return, so it neither adds nor destroys value'
       - 'The cash flows are all zero'
       - 'The discount rate is zero'
     answer: 1
@@ -82,19 +82,19 @@ Consider a project that requires **\$100,000 up front** and returns **\$25,000 p
 | 5 | \$25,000 | 0.7835 | \$19,588.15 |
 | **Total** | | | **\$8,236.92** |
 
-The sum of discounted inflows is about \$108,237; subtracting the \$100,000 outlay leaves **NPV ≈ +\$8,237**. Because it is positive, the project earns more than the 5% hurdle and should be accepted. Try changing the discount rate in the calculator above — at roughly 7.9% this project's NPV crosses zero, which is its IRR.
+The sum of discounted inflows is about \$108,237; subtracting the \$100,000 outlay leaves **NPV ≈ +\$8,237**. Because it is positive, the project earns more than the 5% hurdle and should be accepted. Try changing the discount rate in the calculator above: at roughly 7.9% this project's NPV crosses zero, which is its IRR.
 
 ## Common pitfalls
 
 - **Using the wrong discount rate.** NPV is only as good as $r$. Mixing a nominal cash flow with a real rate (or vice versa) silently corrupts the answer.
 - **Forgetting the initial outlay.** $C_0$ is a cash *outflow*; leaving it out turns almost anything into a positive-NPV project.
-- **Comparing NPV across different scales when capital is constrained.** NPV shows total value added, not value per dollar invested — use the profitability index when you can't fund every positive-NPV project.
+- **Comparing NPV across different scales when capital is constrained.** NPV shows total value added, not value per dollar invested, so use the profitability index when you can't fund every positive-NPV project.
 - **Ignoring terminal or ongoing cash flows.** A project's value often sits in the later years; truncating the forecast understates NPV.
 - **Double-counting financing costs.** Discount at WACC and keep interest out of the cash flows, or you will penalise the project twice.
 
 ## Related concepts
 
-- [Present Value (PV)](/finance-encyclopedia/concepts/present-value-pv/) — the building block of every term in the NPV sum.
-- [Discount Rate](/finance-encyclopedia/concepts/discount-rate/) — the $r$ that converts future cash flows to today's value.
-- [Internal Rate of Return (IRR)](/finance-encyclopedia/concepts/internal-rate-of-return-irr/) — the discount rate at which NPV equals zero.
-- [Discounted Cash Flow (DCF) Analysis](/finance-encyclopedia/concepts/discounted-cash-flow-dcf-analysis/) — NPV applied to valuing a whole business.
+- [Present Value (PV)](/finance-encyclopedia/concepts/present-value-pv/), the building block of every term in the NPV sum.
+- [Discount Rate](/finance-encyclopedia/concepts/discount-rate/), the $r$ that converts future cash flows to today's value.
+- [Internal Rate of Return (IRR)](/finance-encyclopedia/concepts/internal-rate-of-return-irr/), the discount rate at which NPV equals zero.
+- [Discounted Cash Flow (DCF) Analysis](/finance-encyclopedia/concepts/discounted-cash-flow-dcf-analysis/), NPV applied to valuing a whole business.

@@ -12,7 +12,7 @@ const domains = groupDomains(concepts);
 const current = domains.find((d) => d.id === Astro.params.domain)!;
 ---
 
-<BaseLayout title={current.title} surface="paper" tag={`FDE / ${current.numeral}`}>
+<BaseLayout title={current.title} surface="paper">
   <div class="wrap index-hero">
     <a class="label back" href={`${base}/domains/`}>← all domains</a>
     <h1 class="head">{current.title}</h1>
