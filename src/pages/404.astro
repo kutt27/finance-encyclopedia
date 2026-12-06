@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Not found" surface="ink" tag="FDE / 404">
+  <div class="wrap nf">
+    <span class="kicker">404</span>
+    <h1 class="mega">This<br />page isn't<br />on the<br />map.</h1>
+    <p class="lede">The concept or section you were looking for doesn't exist.</p>
+    <div class="nf__actions">
+      <a class="btn btn--lime" href={`${base}/domains/`}>Browse domains</a>
+      <a class="btn" href={`${base}/`}>Home</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: clamp(4rem, 12vw, 9rem);
+  }
+  .lede {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 1.2rem;
+  }
+  .nf__actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+</style>

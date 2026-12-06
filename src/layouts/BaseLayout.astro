@@ -1,0 +1,151 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  tag?: string;
+  surface?: 'ink' | 'paper' | 'lime';
+  bodyClass?: string;
+  progressSlug?: string;
+}
+
+const {
+  title,
+  description = 'A structured, persona-first encyclopedia for learning finance.',
+  tag,
+  surface = 'ink',
+  bodyClass = '',
+  progressSlug,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const surfaceClass = surface === 'paper' ? 'on-paper' : surface === 'lime' ? 'on-lime' : '';
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" data-progress-slug={progressSlug}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Finance Encyclopedia</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c0c0c" />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}/favicon/apple-touch-icon.png`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon/favicon-32x32.png`} />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${base}/favicon/favicon-16x16.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;700&family=Google+Sans+Code:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  </head>
+  <body class={bodyClass}>
+    <div class={`page ${surfaceClass}`}>
+      <header class="site-head">
+        <div class="wrap site-head__inner">
+          <a class="brand" href={`${base}/`}>
+            <span class="brand__name">Finance Encyclopedia</span>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a href={`${base}/domains/`}>Domains</a>
+            <a href={`${base}/tracks/ib-pe-er/`}>Tracks</a>
+            <a href={`${base}/glossary/`}>Glossary</a>
+          </nav>
+        </div>
+      </header>
+
+      {tag && (
+        <div class="wrap pagetag-wrap">
+          <span class="pagetag">{tag}</span>
+        </div>
+      )}
+
+      <main class="page-main">
+        <slot />
+      </main>
+
+      <footer class="site-foot">
+        <div class="wrap site-foot__inner">
+          <span class="label">Finance Encyclopedia · built for learners, not exams</span>
+          <span class="label">© {year}</span>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      import '../scripts/boot.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-head {
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .site-head__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 0.9rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand__name {
+    font-size: 1rem;
+  }
+  .site-nav {
+    display: flex;
+    gap: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+  }
+  .site-nav a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .site-nav a:hover {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--lime);
+  }
+  .pagetag-wrap {
+    padding-top: 2rem;
+  }
+  .page-main {
+    flex: 1;
+  }
+  .site-foot {
+    border-top: 1px solid var(--rule);
+    margin-top: 5rem;
+  }
+  .site-foot__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 1.5rem;
+  }
+  @media (max-width: 640px) {
+    .site-nav {
+      gap: 1rem;
+    }
+    .brand__name {
+      font-size: 0.9rem;
+    }
+  }
+</style>

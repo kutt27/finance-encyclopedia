@@ -1,0 +1,29 @@
+---
+title: 'CUSIP / ISIN'
+domain: 'foundational-finance'
+section: 'markets-instruments'
+summary: 'CUSIP / ISIN CUSIP and ISIN are unique identification codes assigned to financial securities for standardization and easier trading.'
+formula: ''
+tags: ['foundational-finance', 'markets-instruments']
+reviewNeeded: true
+---
+
+## Definition
+
+**CUSIP / ISIN** CUSIP and ISIN are unique identification codes assigned to financial securities for standardization and easier trading.
+
+## Formula
+
+<p class="todo">Formula section is being expanded.</p>
+
+## Worked example
+
+<p class="todo">A worked example is being added.</p>
+
+## Common pitfalls
+
+<p class="todo">Common pitfalls are being added.</p>
+
+## Related concepts
+
+<p class="todo">Cross-links are being added.</p>

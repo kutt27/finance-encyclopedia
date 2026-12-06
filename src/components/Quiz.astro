@@ -1,0 +1,180 @@
+---
+interface QuizItem {
+  q: string;
+  options: string[];
+  answer: number;
+  why?: string;
+}
+interface Props {
+  slug: string;
+  items: QuizItem[];
+}
+const { slug, items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="quiz" data-quiz data-slug={slug}>
+    <div class="quiz__head">
+      <span class="label accent">SELF-CHECK</span>
+      <h3>Test your recall</h3>
+    </div>
+
+    {items.map((item, qi) => (
+      <div class="quiz__q" data-q={qi}>
+        <p class="quiz__prompt">
+          <span class="quiz__n">{String(qi + 1).padStart(2, '0')}</span>
+          {item.q}
+        </p>
+        <div class="quiz__options">
+          {item.options.map((opt, oi) => (
+            <button type="button" class="quiz__opt" data-correct={oi === item.answer ? 'true' : 'false'}>
+              <span class="quiz__letter">{String.fromCharCode(65 + oi)}</span>
+              <span>{opt}</span>
+            </button>
+          ))}
+        </div>
+        {item.why && <p class="quiz__why" hidden>{item.why}</p>}
+      </div>
+    ))}
+
+    <div class="quiz__result" data-quiz-result hidden>
+      <span class="label">SCORE</span>
+      <b data-quiz-score>0 / {items.length}</b>
+      <button class="btn" type="button" data-quiz-retry>Try again</button>
+    </div>
+  </section>
+)}
+
+<script>
+  import { recordQuiz } from '../scripts/progress';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-quiz]')) {
+    const slug = root.dataset.slug || '';
+    const questions = [...root.querySelectorAll<HTMLElement>('[data-q]')];
+    const result = root.querySelector<HTMLElement>('[data-quiz-result]');
+    const scoreEl = root.querySelector<HTMLElement>('[data-quiz-score]');
+    const answered = new Set<number>();
+    let correct = 0;
+    const total = questions.length;
+
+    const finish = () => {
+      if (!result || !scoreEl) return;
+      result.hidden = false;
+      scoreEl.textContent = `${correct} / ${total}`;
+      recordQuiz(slug, correct, total);
+    };
+
+    questions.forEach((q, qi) => {
+      for (const btn of q.querySelectorAll<HTMLButtonElement>('.quiz__opt')) {
+        btn.addEventListener('click', () => {
+          if (answered.has(qi)) return;
+          answered.add(qi);
+          const isCorrect = btn.dataset.correct === 'true';
+          if (isCorrect) {
+            correct++;
+            btn.classList.add('is-correct');
+          } else {
+            btn.classList.add('is-wrong');
+            q.querySelector('.quiz__opt[data-correct="true"]')?.classList.add('is-correct');
+          }
+          const why = q.querySelector<HTMLElement>('.quiz__why');
+          if (why) why.hidden = false;
+          if (answered.size === total) finish();
+        });
+      }
+    });
+
+    root.querySelector('[data-quiz-retry]')?.addEventListener('click', () => {
+      answered.clear();
+      correct = 0;
+      for (const q of questions) {
+        for (const b of q.querySelectorAll('.quiz__opt')) b.classList.remove('is-correct', 'is-wrong');
+        const why = q.querySelector<HTMLElement>('.quiz__why');
+        if (why) why.hidden = true;
+      }
+      if (result) result.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .quiz {
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+    margin-top: 3rem;
+    display: grid;
+    gap: 1.75rem;
+  }
+  .quiz__head h3 {
+    font-size: 1.4rem;
+    margin-top: 0.4rem;
+  }
+  .quiz__q {
+    display: grid;
+    gap: 1rem;
+  }
+  .quiz__prompt {
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .quiz__n {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .quiz__options {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .quiz__opt {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    text-align: left;
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--rule);
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+    font-size: 0.98rem;
+    cursor: pointer;
+    border-radius: 0;
+  }
+  .quiz__opt:hover {
+    border-color: var(--fg);
+  }
+  .quiz__letter {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .quiz__opt.is-correct {
+    border-color: var(--lime);
+    box-shadow: inset 0 0 0 1px var(--lime);
+  }
+  .quiz__opt.is-wrong {
+    border-color: #ff6b6b;
+    opacity: 0.85;
+  }
+  .quiz__why {
+    font-size: 0.92rem;
+    color: var(--muted);
+    border-left: 2px solid var(--lime);
+    padding-left: 0.85rem;
+  }
+  .quiz__result {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+  }
+  .quiz__result b {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+  }
+</style>

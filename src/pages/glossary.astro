@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { allConcepts, sectionTitle } from '../lib/content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const concepts = await allConcepts();
+
+const sorted = [...concepts].sort((a, b) =>
+  a.data.title.replace(/^the\s+/i, '').localeCompare(b.data.title.replace(/^the\s+/i, ''))
+);
+const letters = new Map<string, typeof sorted>();
+for (const c of sorted) {
+  const letter = c.data.title[0].toUpperCase();
+  const list = letters.get(letter) ?? [];
+  list.push(c);
+  letters.set(letter, list);
+}
+const letterKeys = [...letters.keys()].sort();
+---
+
+<BaseLayout title="Glossary" surface="paper" tag="FDE / GLOSSARY">
+  <div class="wrap index-hero">
+    <h1 class="head">Glossary</h1>
+    <p class="lede">
+      Every concept A–Z. Use your browser's find, or jump to a letter.
+    </p>
+    <form class="glossary-search" role="search" onsubmit="return false">
+      <input
+        type="search"
+        id="glossary-input"
+        placeholder="Filter concepts…"
+        aria-label="Filter glossary"
+        autocomplete="off"
+      />
+    </form>
+    <nav class="letters" aria-label="Jump to letter">
+      {letterKeys.map((l) => <a href={`#L-${l}`}>{l}</a>)}
+    </nav>
+  </div>
+
+  <div class="wrap glossary">
+    {letterKeys.map((letter) => (
+      <section class="letter-group" id={`L-${letter}`} data-letter-group>
+        <h2 class="letter">{letter}</h2>
+        <div class="rule-list">
+          {letters.get(letter)!.map((concept) => (
+            <a
+              class="rule-row"
+              href={`${base}/concepts/${concept.id}/`}
+              data-glossary-item
+              data-search={`${concept.data.title} ${concept.data.summary}`.toLowerCase()}
+            >
+              <span class="rule-row__label">{sectionTitle(concept.data.section).split(' ')[0]}</span>
+              <span class="rule-row__title">{concept.data.title}</span>
+              <span class="rule-row__desc">{concept.data.summary}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="no-results" data-glossary-empty hidden>No concepts match that filter.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#glossary-input');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-glossary-item]')];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-letter-group]')];
+  const empty = document.querySelector<HTMLElement>('[data-glossary-empty]');
+
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    for (const item of items) {
+      const match = !q || (item.dataset.search || '').includes(q);
+      item.hidden = !match;
+      if (match) visible++;
+    }
+    for (const group of groups) {
+      const any = [...group.querySelectorAll<HTMLElement>('[data-glossary-item]')].some((i) => !i.hidden);
+      group.hidden = !any;
+    }
+    if (empty) empty.hidden = visible > 0;
+  });
+</script>
+
+<style>
+  .index-hero {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: 56ch;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  .glossary-search {
+    margin-top: 1.75rem;
+    max-width: 480px;
+  }
+  .glossary-search input {
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    padding: 0.7rem 0.9rem;
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+  }
+  .glossary-search input:focus {
+    outline: none;
+    border-color: var(--lime);
+  }
+  .letters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .letters a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 0.15rem 0.35rem;
+    border: 1px solid transparent;
+  }
+  .letters a:hover {
+    color: var(--fg);
+    border-color: var(--rule);
+  }
+  .glossary {
+    padding-top: 1rem;
+  }
+  .letter-group {
+    padding-block: 1.25rem;
+  }
+  .letter {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 5rem;
+  }
+  .letter-group {
+    scroll-margin-top: 5rem;
+  }
+  .no-results {
+    color: var(--muted);
+    padding-block: 2rem;
+  }
+</style>

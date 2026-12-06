@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allConcepts, groupDomains } from '../../lib/content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const domains = groupDomains(await allConcepts());
+---
+
+<BaseLayout title="Domains" surface="paper" tag="FDE / DOMAINS">
+  <div class="wrap index-hero">
+    <h1 class="head">The full curriculum</h1>
+    <p class="lede">
+      Every concept lives under one of eight domains. Pick a domain to see its
+      sections and concepts, or use the track if you want a guided order.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <div class="rule-list">
+      {domains.map((domain) => (
+        <a class="rule-row" href={`${base}/domains/${domain.id}/`}>
+          <span class="rule-row__label">
+            {domain.numeral} · {domain.conceptCount} concepts
+          </span>
+          <span class="rule-row__title">{domain.title}</span>
+          <span class="rule-row__desc">{domain.blurb}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .index-hero {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2.5rem;
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: 56ch;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+</style>

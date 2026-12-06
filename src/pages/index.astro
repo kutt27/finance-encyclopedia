@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { groupDomains } from '../lib/content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const concepts = await getCollection('concepts');
+const tracks = await getCollection('tracks');
+const domains = groupDomains(concepts);
+
+const sectionCount = domains.reduce((n, d) => n + d.sectionList.length, 0);
+const track = tracks[0];
+const trackModules = track.data.modules.length;
+
+const trackSlugs: string[] = [];
+for (const mod of track.data.modules) {
+  const sec = domains.flatMap((d) => d.sectionList).find((s) => s.id === mod.section);
+  if (sec) trackSlugs.push(...sec.concepts.map((c) => c.id));
+}
+---
+
+<BaseLayout title="Learn finance for your profession" surface="ink" bodyClass="">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">FDE / 01 — START HERE</span>
+      <h1 class="mega">
+        Finance,<br />
+        explained<br />
+        for the job<br />
+        you actually<br />
+        want.
+      </h1>
+      <p class="hero__lede">
+        Not a flashcard pile. A structured encyclopedia across every finance
+        concept — valuation, statements, M&amp;A, markets, risk, fixed income,
+        derivatives and tax — with a learning path built for your role.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--lime" href={`${base}/tracks/${track.id}/`}>
+          Start the {track.data.name.split(' / ')[0]} track →
+        </a>
+        <a class="btn" href={`${base}/domains/`}>Browse all concepts</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="on-paper stats">
+    <div class="wrap stats__grid">
+      <div class="stat">
+        <span class="stat__n">{concepts.length}</span>
+        <span class="label">concepts</span>
+      </div>
+      <div class="stat">
+        <span class="stat__n">{sectionCount}</span>
+        <span class="label">sections</span>
+      </div>
+      <div class="stat">
+        <span class="stat__n">{domains.length}</span>
+        <span class="label">domains</span>
+      </div>
+      <div class="stat">
+        <span class="stat__n">{trackModules}</span>
+        <span class="label">modules in the flagship track</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK -->
+  <section class="on-lime track-hero">
+    <div class="wrap">
+      <span class="kicker">FEATURED PATH</span>
+      <h2 class="head">{track.data.name}</h2>
+      <p class="track-hero__blurb">{track.data.blurb}</p>
+      <p class="label">For {track.data.audience.toLowerCase()}</p>
+
+      <div class="track-hero__progress" data-progress-track data-slugs={trackSlugs.join(',')}>
+        <div class="progress"><span></span></div>
+        <div class="track-hero__meta">
+          <span class="label"><b data-progress-count>0 / {trackSlugs.length}</b> concepts completed</span>
+          <a class="btn" href={`${base}/tracks/${track.id}/`}>Open track →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMAINS -->
+  <section class="domains">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">THE CURRICULUM</span>
+        <h2 class="head">Eight domains, one map.</h2>
+      </div>
+
+      <div class="rule-list">
+        {domains.map((domain) => (
+          <a class="rule-row" href={`${base}/domains/${domain.id}/`}>
+            <span class="rule-row__label">
+              {domain.numeral} · {domain.conceptCount} concepts
+            </span>
+            <span class="rule-row__title">{domain.title}</span>
+            <span class="rule-row__desc">{domain.blurb}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 8vw, 7rem) clamp(2.5rem, 6vw, 5rem);
+  }
+  .hero .mega {
+    max-width: 16ch;
+  }
+  .hero__lede {
+    margin-top: 2rem;
+    max-width: 52ch;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .stats {
+    border-block: 1px solid var(--rule);
+  }
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    padding-block: 2rem;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .stat__n {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .track-hero {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .track-hero h2 {
+    max-width: 20ch;
+    margin-bottom: 1.25rem;
+  }
+  .track-hero__blurb {
+    max-width: 52ch;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    margin-bottom: 0.75rem;
+  }
+  .track-hero__progress {
+    margin-top: 2.5rem;
+    max-width: 640px;
+  }
+  .track-hero__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .track-hero__meta .btn {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .track-hero__meta .btn:hover {
+    background: var(--ink);
+    color: var(--lime);
+  }
+
+  .domains {
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+  .section-head {
+    margin-bottom: 2.5rem;
+  }
+  .section-head .head {
+    max-width: 18ch;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .stats__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+</style>

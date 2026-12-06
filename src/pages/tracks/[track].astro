@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { allConcepts, bySection, sectionHref } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const tracks = await getCollection('tracks');
+  return tracks.map((track) => ({ params: { track: track.id }, props: { track } }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { track } = Astro.props;
+const concepts = await allConcepts();
+const grouped = bySection(concepts);
+
+const { sectionsById, domains } = await import('../../data/taxonomy');
+
+const modules = track.data.modules.map((m) => {
+  const ref = sectionsById.get(m.section);
+  return {
+    sectionId: m.section,
+    title: ref?.section.title ?? m.section,
+    domainNumeral: ref?.domain.numeral ?? '',
+    domainId: ref?.domain.id ?? '',
+    blurb: ref?.section.blurb ?? '',
+    concepts: grouped.get(m.section) ?? [],
+  };
+});
+
+const allSlugs = modules.flatMap((m) => m.concepts.map((c) => c.id));
+const totalConcepts = allSlugs.length;
+---
+
+<BaseLayout title={track.data.name} surface="paper" tag={`FDE / TRACK — ${track.data.name}`}>
+  <div class="wrap track-head">
+    <a class="label back" href={`${base}/tracks/`}>← all tracks</a>
+    <span class="kicker">LEARNING TRACK</span>
+    <h1 class="head">{track.data.name}</h1>
+    <p class="lede">{track.data.blurb}</p>
+    <p class="label">For {track.data.audience.toLowerCase()}</p>
+
+    <div class="track-progress" data-progress-track data-slugs={allSlugs.join(',')}>
+      <div class="progress"><span></span></div>
+      <div class="track-progress__meta">
+        <span class="label"><b data-progress-count>0 / {totalConcepts}</b> concepts completed</span>
+        <button class="btn" type="button" data-reset>Reset progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    {modules.map((mod, i) => (
+      <section class="module">
+        <div class="module__head">
+          <span class="module__num">{String(i + 1).padStart(2, '0')}</span>
+          <div class="module__titles">
+            <a class="module__title" href={sectionHref(mod.sectionId, base)}>{mod.title}</a>
+            <span class="label">
+              {mod.domainNumeral} · {mod.concepts.length} concepts
+            </span>
+          </div>
+        </div>
+        <div class="rule-list">
+          {mod.concepts.map((concept) => (
+            <a
+              class="rule-row rule-row--compact"
+              href={`${base}/concepts/${concept.id}/`}
+              data-seen
+              data-slug={concept.id}
+            >
+              <span class="rule-row__label">{concept.data.formula ? 'ƒ' : '·'}</span>
+              <span class="rule-row__title">{concept.data.title}</span>
+              <span class="rule-row__desc">{concept.data.summary}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .track-head {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+  }
+  .track-head .head {
+    margin-top: 0.5rem;
+    max-width: 22ch;
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: 56ch;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  .track-progress {
+    margin-top: 2.5rem;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .track-progress__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .module {
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .module__head {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
+  }
+  .module__num {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--muted);
+    padding-top: 0.2rem;
+  }
+  .module__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .module__title {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .module__title:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--lime);
+    text-decoration-thickness: 2px;
+  }
+</style>

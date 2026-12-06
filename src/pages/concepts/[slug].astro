@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Calculator from '../../components/Calculator.astro';
+import Quiz from '../../components/Quiz.astro';
+import { allConcepts, sectionHref, sectionTitle, domainOf } from '../../lib/content';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const concepts = await allConcepts();
+  return concepts.map((concept) => ({
+    params: { slug: concept.id },
+    props: { concept },
+  }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { concept } = Astro.props;
+const { Content } = await render(concept);
+
+const all = await allConcepts();
+const sorted = all.map((c) => c.id);
+const idx = sorted.indexOf(concept.id);
+const prev = idx > 0 ? all.find((c) => c.id === sorted[idx - 1]) : null;
+const next = idx < all.length - 1 ? all.find((c) => c.id === sorted[idx + 1]) : null;
+
+const domain = domainOf(concept.data.section);
+const canonicalTitle = concept.data.title;
+---
+
+<BaseLayout
+  title={canonicalTitle}
+  description={concept.data.summary}
+  surface="paper"
+  tag={`FDE / ${domain?.numeral ?? ''} — ${sectionTitle(concept.data.section)}`}
+  progressSlug={concept.id}
+>
+  <article class="concept wrap" data-seen data-slug={concept.id}>
+    <header class="concept__head">
+      <a class="label back" href={sectionHref(concept.data.section, base)}>
+        ← {sectionTitle(concept.data.section)}
+      </a>
+      <h1 class="concept__title">{canonicalTitle}</h1>
+      <p class="concept__summary">{concept.data.summary}</p>
+      <div class="concept__meta">
+        <span class="label">{domain?.title}</span>
+        {concept.data.reviewNeeded && <span class="flag">content being expanded</span>}
+      </div>
+    </header>
+
+    <div class="concept__body reading">
+      <Content />
+    </div>
+
+    {concept.data.calculator && <Calculator id={concept.data.calculator} />}
+
+    <Quiz slug={concept.id} items={concept.data.quiz} />
+
+    <nav class="pager" aria-label="Concept navigation">
+      {prev ? (
+        <a class="pager__link" href={`${base}/concepts/${prev.id}/`}>
+          <span class="label">← previous</span>
+          <span class="pager__title">{prev.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a class="pager__link pager__link--next" href={`${base}/concepts/${next.id}/`}>
+          <span class="label">next →</span>
+          <span class="pager__title">{next.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .concept {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 4rem;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+  }
+  .concept__title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 20ch;
+  }
+  .concept__summary {
+    margin-top: 1.25rem;
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    line-height: 1.4;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .concept__meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .flag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    padding: 0.2rem 0.5rem;
+  }
+  .concept__body {
+    padding-top: 2.5rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+  }
+  .concept__body :global(h2) {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.85rem;
+    letter-spacing: -0.02em;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .concept__body :global(h3) {
+    font-size: 1.2rem;
+    margin-top: 1.75rem;
+  }
+  .concept__body :global(ul),
+  .concept__body :global(ol) {
+    padding-left: 1.25rem;
+    margin-bottom: 1em;
+  }
+  .concept__body :global(li) {
+    margin-bottom: 0.35rem;
+  }
+  .concept__body :global(strong) {
+    font-weight: 700;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-decoration: none;
+  }
+  .pager__link--next {
+    text-align: right;
+  }
+  .pager__title {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .pager__link:hover .pager__title {
+    text-decoration: underline;
+    text-decoration-color: var(--lime);
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 640px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pager__link--next {
+      text-align: left;
+    }
+  }
+</style>

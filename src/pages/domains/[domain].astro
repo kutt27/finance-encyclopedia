@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allConcepts, groupDomains } from '../../lib/content';
+
+export function getStaticPaths() {
+  return groupDomains([]).map((d) => ({ params: { domain: d.id } }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const concepts = await allConcepts();
+const domains = groupDomains(concepts);
+const current = domains.find((d) => d.id === Astro.params.domain)!;
+---
+
+<BaseLayout title={current.title} surface="paper" tag={`FDE / ${current.numeral}`}>
+  <div class="wrap index-hero">
+    <a class="label back" href={`${base}/domains/`}>← all domains</a>
+    <h1 class="head">{current.title}</h1>
+    <p class="lede">{current.blurb}</p>
+  </div>
+
+  <div class="wrap">
+    {current.sectionList.map((section) => (
+      <section class="sec">
+        <div class="sec__head">
+          <a class="sec__title" href={`${base}/domains/${current.id}/${section.id}/`}>
+            {section.title}
+          </a>
+          <span class="label">{section.concepts.length} concepts</span>
+        </div>
+        <p class="sec__blurb">{section.blurb}</p>
+        <div class="rule-list">
+          {section.concepts.map((concept) => (
+            <a class="rule-row" href={`${base}/concepts/${concept.id}/`} data-seen data-slug={concept.id}>
+              <span class="rule-row__label">{section.id.split('-')[0]}</span>
+              <span class="rule-row__title">{concept.data.title}</span>
+              <span class="rule-row__desc">{concept.data.summary}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .index-hero {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    text-decoration: none;
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: 56ch;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  .sec {
+    padding-block: 2.5rem;
+  }
+  .sec__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .sec__title {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .sec__title:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--lime);
+    text-decoration-thickness: 2px;
+  }
+  .sec__blurb {
+    color: var(--muted);
+    margin-top: 0.5rem;
+    margin-bottom: 1.25rem;
+    max-width: 60ch;
+  }
+</style>

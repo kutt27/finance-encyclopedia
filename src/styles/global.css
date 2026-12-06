@@ -1,0 +1,285 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--lime);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* ---- layout ---- */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+
+.reading {
+  max-width: var(--measure);
+}
+
+section,
+.surface {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ---- mono labels ---- */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.label.accent {
+  color: var(--lime);
+}
+
+.on-lime .label.accent {
+  color: var(--muted-lime);
+}
+
+.pagetag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* ---- rules, not cards ---- */
+.rule-list {
+  border-top: 1px solid var(--rule);
+}
+
+.rule-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2.5rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  padding: 1rem 0 0.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.rule-row:hover .rule-row__title {
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 2px;
+}
+
+.rule-row[data-seen='true'] .rule-row__label::before {
+  content: '✓ ';
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.on-lime .rule-row[data-seen='true'] .rule-row__label::before {
+  color: var(--ink);
+}
+
+.rule-row[data-seen='true'] .rule-row__title {
+  color: var(--muted);
+}
+
+.rule-row__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+.rule-row__title {
+  font-size: var(--fs-row);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.rule-row__desc {
+  font-size: var(--fs-row);
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .rule-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding-block: 0.9rem;
+  }
+  .rule-row__desc {
+    font-size: var(--fs-body);
+  }
+}
+
+/* ---- headline blocks ---- */
+.mega {
+  font-size: var(--fs-mega);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.head {
+  font-size: var(--fs-head);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--lime);
+  margin-bottom: 1.25rem;
+}
+
+.on-lime .kicker {
+  color: var(--muted-lime);
+}
+
+/* ---- links & buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--fg);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 0;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.btn:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.btn--lime {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+.btn--lime:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+/* ---- progress ---- */
+.progress {
+  height: 6px;
+  background: var(--rule);
+  width: 100%;
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  width: 0;
+  transition: width 220ms ease;
+}
+
+.on-lime .progress {
+  background: rgba(12, 12, 12, 0.18);
+}
+
+.on-lime .progress > span {
+  background: var(--ink);
+}
+
+/* ---- math ---- */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+  margin: 0.5em 0;
+}
+
+/* "being expanded" placeholder */
+.todo {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,54 @@
+:root {
+  /* ---- palette (design-template.md) ---- */
+  --ink: #0c0c0c;
+  --paper: #ece8dd;
+  --lime: #c8f31d;
+  --muted-ink: #8e8b82;
+  --muted-paper: #6b675d;
+  --muted-lime: #3b4410;
+  --rule-ink: #2e2e2a;
+  --rule-paper: #bdb8aa;
+  --lime-rule: #f7f8e8;
+
+  /* ---- surfaces ---- */
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --muted: var(--muted-ink);
+  --rule: var(--rule-ink);
+
+  /* ---- type ---- */
+  --font-main: 'Google Sans Flex', 'Google Sans', Arial, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Google Sans Code', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* web scale: deck sizes divided ~2 */
+  --fs-mega: clamp(2.75rem, 6vw, 4rem); /* 112px deck */
+  --fs-head: clamp(2rem, 4vw, 2.75rem); /* 56px deck */
+  --fs-title: clamp(1.5rem, 2.4vw, 2rem);
+  --fs-body: 1.0625rem;
+  --fs-row: 1.125rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.8125rem;
+
+  --gap: 1.5rem;
+  --gap-lg: 2.25rem;
+  --pad: clamp(1.25rem, 4vw, 5rem); /* 128px deck side padding, scaled */
+  --measure: 68ch;
+
+  /* ---- surfaces as utility classes ---- */
+  --radius: 0;
+}
+
+/* paper surface inverts the ink defaults */
+.on-paper {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: var(--muted-paper);
+  --rule: var(--rule-paper);
+}
+
+.on-lime {
+  --bg: var(--lime);
+  --fg: var(--ink);
+  --muted: var(--muted-lime);
+  --rule: var(--muted-lime);
+}

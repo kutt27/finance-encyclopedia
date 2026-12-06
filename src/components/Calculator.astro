@@ -1,0 +1,140 @@
+---
+import { calculators } from '../scripts/calculators';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const def = calculators[id];
+---
+
+{def && (
+  <div class="calc" data-calculator={def.id}>
+    <div class="calc__head">
+      <span class="label accent">INTERACTIVE CALCULATOR</span>
+      <h3>{def.title}</h3>
+    </div>
+    <div class="calc__body">
+      <form class="calc__form">
+        {def.fields.map((f) => (
+          <label class="calc__field">
+            <span class="calc__field-label">
+              {f.label} <em>{f.symbol}</em>
+            </span>
+            <input
+              type="number"
+              step="any"
+              name={f.name}
+              value={f.default}
+              inputmode="decimal"
+            />
+            {f.hint && <span class="calc__hint">{f.hint}</span>}
+          </label>
+        ))}
+      </form>
+      <div class="calc__out" data-calc-output></div>
+    </div>
+  </div>
+)}
+
+<script>
+  import { calculators, mountCalculator } from '../scripts/calculators';
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-calculator]')) {
+    const id = el.dataset.calculator!;
+    const def = calculators[id];
+    if (def) mountCalculator(el, def);
+  }
+</script>
+
+<style>
+  .calc {
+    border: 1px solid var(--rule);
+    margin-block: 2.5rem;
+  }
+  .calc__head {
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .calc__head h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+  .calc__body {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .calc__form {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-right: 1px solid var(--rule);
+  }
+  .calc__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .calc__field-label {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .calc__field-label em {
+    font-family: var(--font-mono);
+    font-style: normal;
+    color: var(--fg);
+  }
+  .calc__field input {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    padding: 0.55rem 0.7rem;
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+  }
+  .calc__field input:focus {
+    outline: none;
+    border-color: var(--lime);
+  }
+  .calc__hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .calc__out {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    justify-content: center;
+  }
+  .calc__out :global(.calc-row) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.7rem;
+  }
+  .calc__out :global(.calc-row b) {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+  }
+  .calc__out :global(.calc-error) {
+    color: #ff6b6b;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 720px) {
+    .calc__body {
+      grid-template-columns: 1fr;
+    }
+    .calc__form {
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+id: ib-pe-er
+name: Investment Banking / PE / Equity Research
+audience: Analysts, associates, and recruiting candidates
+blurb: Valuation, statements, M&A mechanics, and the fixed-income and derivatives literacy that deal work demands.
+modules:
+  - section: tvm-capital-budgeting
+  - section: statements-architecture
+  - section: liquidity-profitability-solvency
+  - section: valuation-ratios
+  - section: valuation-methodologies
+  - section: corp-finance-decisions
+  - section: ma-process
+  - section: capital-markets
+  - section: ib-categories
+  - section: bond-characteristics
+  - section: derivative-instruments
